@@ -55,7 +55,8 @@
       },
       {
         "text": "You have no garlic! Fight it with your bolo!",
-        "to": "fightWakwakNoGarlic"
+        "to": "fightWakwakNoGarlic",
+        "hideIf": "Bawang"
       },
       {
         "text": "This isn't a Manananggal. The salt is useless here.",
@@ -66,7 +67,7 @@
   },
   "useGarlicOnWakwak": {
     "text": "The Wakwak recoils from the pungent garlic, giving you an opening! You slash with your bolo, wounding its wing. It shrieks and flies off into the night, dropping something shiny.",
-    "onArrive": { "addItem": "Agimat" },
+    "onArrive": { "addItem": "Agimat", "removeItem": "Bawang" },
     "choices": [
       {
         "text": "You found an Agimat! Continue to the rice fields.",
@@ -134,6 +135,7 @@
   },
   "baleteTree_approach": {
     "text": "You've reached the heart of the darkness: a massive, ancient Balete tree with thick, hanging roots. You can hear a sickening squelching sound from above. The Manananggal is here. This is the final battle.",
+    "onArrive": { "removeItem": "Agimat" },
     "choices": [
       {
         "text": "Charge the tree and attack the creature head-on!",

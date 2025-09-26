@@ -9,7 +9,6 @@ export default function GameScene() {
     goToScene,
     emojis,
     playerName,
-    message,
     handleResetGame,
   } = useGameContext();
 
@@ -47,7 +46,7 @@ export default function GameScene() {
 
       {/* Choices */}
       <div className="mt-8 grid gap-4 w-full max-w-md">
-        {getChoices(currentScene).map((choice, id) => (
+        {getChoices().map((choice, id) => (
           <button
             key={id}
             onClick={() => goToScene(choice.to)}

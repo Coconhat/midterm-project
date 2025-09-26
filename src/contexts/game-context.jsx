@@ -31,7 +31,13 @@ export function GameProvider({ children }) {
 
   // game actions
   const takeDamage = (amount) => {
-    setPlayerHp((prev) => Math.max(prev - amount, 0));
+    setPlayerHp((prev) => {
+      const newHp = Math.max(prev - amount, 0);
+      if (newHp <= 0) {
+        setTimeout(() => setCurrentScene(story.gameOver_hp), 0);
+      }
+      return newHp;
+    });
   };
 
   const addItem = (item) => {
@@ -41,12 +47,19 @@ export function GameProvider({ children }) {
     });
   };
 
+  const removeItem = (item) => {
+    setInventory((prev) => prev.filter((invItem) => invItem !== item));
+  };
+
   const goToScene = (sceneKey) => {
     const nextScene = story[sceneKey];
 
     if (nextScene.onArrive) {
       if (nextScene.onArrive.addItem) {
         addItem(nextScene.onArrive.addItem);
+      }
+      if (nextScene.onArrive.removeItem) {
+        removeItem(nextScene.onArrive.removeItem);
       }
       if (nextScene.onArrive.takeDamage) {
         takeDamage(nextScene.onArrive.takeDamage);
