@@ -76,7 +76,7 @@ export default function GameScene() {
         {/* Stats */}
         <div className="flex flex-col">
           <p className="font-bold text-xl text-red-200 tracking-wide drop-shadow mb-3">
-            {playerName || "??? 👤"}
+            {playerName || "👤"}
           </p>
 
           {/* HP bar */}
