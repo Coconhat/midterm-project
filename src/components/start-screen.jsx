@@ -3,7 +3,7 @@ import { useGameContext } from "../contexts/game-context";
 import GameScene from "./game-scene";
 
 export default function StartScreen() {
-  const { playerName, setPlayerName, currentScene, handleResetGame } =
+  const { playerName, setPlayerName, currentScene, handleResetGame, story } =
     useGameContext();
   const [start, setStart] = useState(false);
 
@@ -11,7 +11,8 @@ export default function StartScreen() {
     setStart(true);
   };
 
-  const hasSave = playerName && currentScene && currentScene !== undefined;
+  const hasSave =
+    playerName && currentScene && currentScene.text !== story.start.text;
 
   if (start) {
     return <GameScene />;
@@ -26,10 +27,9 @@ export default function StartScreen() {
       {!hasSave ? (
         <>
           <h2 className="text-lg text-red-400 mb-4 italic z-10">
-            Enter your name… if you dare
+            Enter your name if you dare
           </h2>
 
-          {/* Input field */}
           <input
             type="text"
             value={playerName}
@@ -38,7 +38,6 @@ export default function StartScreen() {
             placeholder="Your name..."
           />
 
-          {/* New Game button */}
           <button
             onClick={handleStartGame}
             className="px-8 py-3 bg-red-800 hover:bg-red-700 text-white text-lg font-bold rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-red-500/50 z-10"
@@ -48,23 +47,24 @@ export default function StartScreen() {
         </>
       ) : (
         <>
+          <p className="text-lg text-red-400 mb-2 italic z-10">
+            Welcome back, {playerName}!
+          </p>
           <p className="text-lg text-red-400 mb-6 italic z-10">
-            You haven’t finished the story... would you like to continue?
+            You haven't finished the story... would you like to continue?
           </p>
 
           <div className="flex gap-6 z-10">
-            {/* Continue */}
             <button
               onClick={handleStartGame}
               className="px-6 py-3 bg-red-700 hover:bg-red-600 text-white text-lg font-bold rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-green-500/50"
             >
-              Continue
+              Continue ({playerName})
             </button>
 
-            {/* Reset */}
             <button
               onClick={handleResetGame}
-              className="px-6 py-3 bg-orange-700 hover:bg-orage-600 text-white text-lg font-bold rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-gray-500/50"
+              className="px-6 py-3 bg-orange-700 hover:bg-orange-600 text-white text-lg font-bold rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-gray-500/50"
             >
               Reset
             </button>
