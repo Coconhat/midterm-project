@@ -11,8 +11,7 @@ export default function StartScreen() {
     setStart(true);
   };
 
-  const hasSave =
-    playerName && currentScene && currentScene.text !== story.start.text;
+  const hasSave = currentScene && currentScene.text !== story.start.text;
 
   if (start) {
     return <GameScene />;
@@ -48,7 +47,7 @@ export default function StartScreen() {
       ) : (
         <>
           <p className="text-lg text-red-400 mb-2 italic z-10">
-            Welcome back, {playerName}!
+            {playerName ? `Welcome back, ${playerName}!` : "Welcome back!"}
           </p>
           <p className="text-lg text-red-400 mb-6 italic z-10">
             You haven't finished the story... would you like to continue?
@@ -59,7 +58,7 @@ export default function StartScreen() {
               onClick={handleStartGame}
               className="px-6 py-3 bg-red-700 hover:bg-red-600 text-white text-lg font-bold rounded-xl shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-green-500/50"
             >
-              Continue ({playerName})
+              Continue
             </button>
 
             <button
